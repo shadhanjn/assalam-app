@@ -1,19 +1,77 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>نظام رصد الطلاب</title>
-    <meta name="theme-color" content="#1A3B2A"/>
-    <meta name="apple-mobile-web-app-capable" content="yes"/>
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-    <style>
-      * { box-sizing: border-box; margin: 0; padding: 0; }
-      body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: #EFF7EF; }
-    </style>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
-</html>
+# 🚀 دليل النشر — نظام رصد الطلاب
+
+## الخطوة 1️⃣ — إنشاء قاعدة البيانات (Supabase)
+
+1. اذهب إلى **https://supabase.com** وسجّل حساباً مجانياً
+2. اضغط **New Project** وأدخل اسم المشروع
+3. من القائمة الجانبية اختر **SQL Editor**
+4. انسخ محتوى ملف `SUPABASE_SCHEMA.sql` والصقه ثم اضغط **Run**
+5. من القائمة اختر **Settings > API** واحفظ:
+   - **Project URL** (يبدأ بـ `https://xxxx.supabase.co`)
+   - **anon public key** (مفتاح طويل)
+
+---
+
+## الخطوة 2️⃣ — نشر الموقع (Vercel)
+
+### الطريقة السريعة (بدون Git):
+
+1. اذهب إلى **https://vercel.com** وسجّل دخولك
+2. اضغط **Add New > Project**
+3. اختر **"Deploy from CLI"** أو ارفع المجلد مباشرة
+4. قبل النشر أضف **Environment Variables**:
+
+| الاسم                    | القيمة                          |
+|--------------------------|----------------------------------|
+| `VITE_SUPABASE_URL`      | رابط مشروعك من Supabase          |
+| `VITE_SUPABASE_ANON_KEY` | المفتاح العام من Supabase         |
+
+5. اضغط **Deploy** ✅
+
+### الطريقة عبر GitHub (الأفضل):
+
+```bash
+# 1. ارفع المجلد على GitHub
+git init
+git add .
+git commit -m "نظام رصد الطلاب"
+git remote add origin https://github.com/USERNAME/REPO.git
+git push -u origin main
+
+# 2. في Vercel: New Project > Import from GitHub
+# 3. أضف Environment Variables ثم Deploy
+```
+
+---
+
+## الخطوة 3️⃣ — تشغيل محلياً (اختياري)
+
+```bash
+# تثبيت الحزم
+npm install
+
+# إنشاء ملف البيئة
+cp .env.example .env
+# عدّل .env وأضف بيانات Supabase
+
+# تشغيل
+npm run dev
+```
+
+---
+
+## 📁 ملف .env (أنشئه يدوياً)
+
+```
+VITE_SUPABASE_URL=https://xxxxxxxxxxxx.supabase.co
+VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+---
+
+## ✅ بعد النشر
+
+- الموقع يعمل على رابط مثل: `https://attendance-app.vercel.app`
+- البيانات تُحفظ في Supabase وتظهر على **جميع الأجهزة**
+- كلمة السر للوصول: **53663744**
+- يعمل على الجوال بشكل كامل 📱
